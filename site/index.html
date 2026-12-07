@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0F36">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>24 Days of Us</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="24 Days of Us">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style id="pg-style">
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B0F36;color:#FFF4F8;font-family:'Fraunces',Georgia,serif}
+.door{position:relative;min-height:100%;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+.sky{position:absolute;inset:0;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 72% 12%,#ffe9f3 60%,transparent),radial-gradient(1.2px 1.2px at 38% 32%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 86% 40%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 22% 62%,#ffdcee 60%,transparent),radial-gradient(1px 1px at 58% 74%,#fff 60%,transparent),
+  radial-gradient(120% 70% at 50% 110%,rgba(255,158,196,.42),transparent 60%),radial-gradient(90% 60% at 50% -10%,rgba(120,96,255,.35),transparent 65%),linear-gradient(#0B0F36,#1A1150 70%,#2B1250)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 25% at 50% 92%,rgba(255,211,138,.25),transparent 70%)}
+.card{position:relative;width:min(100%,360px);padding:30px 24px 22px;border-radius:26px;background:rgba(20,14,58,.62);box-shadow:0 0 0 1px rgba(255,190,220,.22),0 30px 80px rgba(0,0,0,.45);text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.kicker{margin:0 0 4px;font:400 22px/1.1 'Pinyon Script',cursive;color:#FFB8D6}
+h1{margin:0 0 22px;font:600 34px/1.05 'Fraunces',Georgia,serif;letter-spacing:.01em;color:#FFF4F8;text-shadow:0 0 24px rgba(255,158,196,.45)}
+label[for=code]{display:block;margin-bottom:8px;font:500 15px/1.3 'Fraunces',Georgia,serif;color:#FFD9E9}
+input[type=text]{width:100%;height:52px;border:0;border-radius:16px;padding:0 14px;background:#FFF6FA;color:#4A1030;font:600 20px/1 'Fraunces',Georgia,serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;outline:none;box-shadow:inset 0 0 0 2px rgba(255,158,196,.0)}
+input[type=text]:focus{box-shadow:inset 0 0 0 2px #FF9EC4,0 0 0 4px rgba(255,158,196,.25)}
+input[type=text]::placeholder{color:#D9A9BE;letter-spacing:.1em}
+.keep{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0 18px;font:400 14px/1.3 'Fraunces',Georgia,serif;color:#F3D8E5;cursor:pointer}
+.keep input{width:20px;height:20px;accent-color:#FF7FB0}
+button{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(180deg,#FF9EC4,#F06FA5);color:#3D0A24;font:700 17px/1 'Fraunces',Georgia,serif;cursor:pointer;box-shadow:0 10px 26px rgba(240,111,165,.35)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid #FFD38A;outline-offset:3px}
+.msg{min-height:1.4em;margin:14px 0 0;font:italic 400 14.5px/1.4 'Fraunces',Georgia,serif;color:#FFD38A}
+.card.shake{animation:shake .42s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.card.shake{animation:none}}
+
+.door.busy .card{opacity:.0;pointer-events:none}
+.pg-wait{position:fixed;left:0;right:0;top:50%;text-align:center;font:italic 400 18px/1.4 'Fraunces',Georgia,serif;color:#FFE1EE;opacity:0;transition:opacity .4s}
+.door.busy .pg-wait{opacity:1}
+</style>
+</head>
+<body>
+<!-- 24 Days of Us — chargeur public. Tout le contenu du calendrier est chiffré (AES-256-GCM) ; les clés n'existent ici
+     qu'enveloppées par un code personnel (PBKDF2-SHA256, 600 000 tours) et ne sont publiées qu'au jour de chaque case. -->
+<main class="door" aria-labelledby="t">
+  <div class="sky" aria-hidden="true"></div>
+  <form class="card" id="f" autocomplete="off" novalidate>
+    <p class="kicker">The Pink Christmas Village</p>
+    <h1 id="t">24 Days of Us</h1>
+    <label for="code">Ton code secret</label>
+    <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX" aria-describedby="msg">
+    <label class="keep"><input id="keep" type="checkbox" checked> <span>Rester connectée sur cet appareil</span></label>
+    <button id="go" type="submit">Entrer dans le village</button>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="pg-wait" aria-live="polite">Le village s’éclaire…</p>
+</main>
+<script>
+(() => {
+  const BUILD = '9b638f5275ea', $ = s => document.querySelector(s), enc = new TextEncoder(), dec = new TextDecoder();
+  const canon = c => { const a = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), g = a.match(/.{1,4}/g); return g ? g.join('-') : ''; };
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), hex = a => Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
+  const say = t => { $('#msg').textContent = t; }, busy = on => $('.door').classList.toggle('busy', on);
+  const ROLE = { g: 'guest', a: 'admin' };
+  if (!(window.crypto && crypto.subtle && window.indexedDB !== undefined)) { say('Ce navigateur ne peut pas ouvrir le calendrier : utilise Safari à jour.'); return; }
+  /* clé mémorisée sur cet appareil seulement (IndexedDB, non exportable) ; repli : stockage local */
+  const db = () => new Promise((res, rej) => { const r = indexedDB.open('24du-pages', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  async function recall() {
+    try { const d = await db(); const v = await new Promise(res => { const q = d.transaction('k').objectStore('k').get('kek'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); if (v) return v; } catch (e) { }
+    try { const j = JSON.parse(localStorage.getItem('24du-k') || 'null'); if (j) return { role: j.role, kek: await crypto.subtle.importKey('raw', b64(j.bits), 'AES-GCM', false, ['decrypt']) }; } catch (e) { }
+    return null;
+  }
+  async function remember(role, kek, bits) {
+    try { const d = await db(); await new Promise((res, rej) => { const t = d.transaction('k', 'readwrite'); t.objectStore('k').put({ role, kek }, 'kek'); t.oncomplete = res; t.onerror = () => rej(t.error); }); return; } catch (e) { }
+    try { localStorage.setItem('24du-k', JSON.stringify({ role, bits: btoa(String.fromCharCode(...bits)) })); } catch (e) { }
+  }
+  function forget() { try { indexedDB.deleteDatabase('24du-pages'); } catch (e) { } try { localStorage.removeItem('24du-k'); } catch (e) { } }
+  const keyFile = async r => { const x = await fetch('k/' + r + '.json?t=' + Date.now(), { cache: 'no-store' }); if (!x.ok) throw Object.assign(new Error('clés'), { net: true }); return x.json(); };
+  async function kekOf(code, f) {
+    const k0 = await crypto.subtle.importKey('raw', enc.encode(canon(code)), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(f.salt), iterations: f.iter }, k0, 256));
+    return { bits, kek: await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']) };
+  }
+  const unwrap = async (kek, n, w) => { const b = b64(w); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12), additionalData: enc.encode('24DoU-key:' + n) }, kek, b.subarray(12))); };
+  async function openFile(key, id, fresh) {
+    const r = await fetch('d/' + id, fresh ? { cache: 'no-cache' } : undefined); if (!r.ok) throw Object.assign(new Error('fichier'), { net: true });
+    const b = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12), additionalData: enc.encode(id) }, key, b.subarray(12));
+  }
+  async function enter(r, kek, f) {
+    const keys = {}, idx = {};
+    for (const [n, w] of Object.entries(f.items)) {
+      const raw = await unwrap(kek, n, w);
+      idx[n] = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array([...raw, ...enc.encode('24DoU-idx')]))).slice(0, 12)) + '.bin';
+      keys[n] = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); raw.fill(0);
+    }
+    const m0 = JSON.parse(dec.decode(await openFile(keys[0], idx[0], true)));
+    const app = JSON.parse(dec.decode(await openFile(keys[0], m0.app)));
+    window.__PAGES = { role: ROLE[r], keys, idx, kek, keyFile: 'k/' + r + '.json', build: BUILD };
+    $('#pg-style').remove(); document.head.insertAdjacentHTML('beforeend', app.head);
+    document.body.innerHTML = app.body;
+    const s = document.createElement('script'); s.textContent = app.js; document.body.appendChild(s);
+  }
+  async function tryCode(code) {
+    let net = false;
+    for (const r of ['g', 'a']) {
+      let f; try { f = await keyFile(r); } catch (e) { net = true; continue; }
+      const { bits, kek } = await kekOf(code, f);
+      try { await unwrap(kek, 0, f.items[0]); } catch (e) { continue; }    // pas ce code-là
+      if ($('#keep').checked) await remember(r, kek, bits);
+      bits.fill(0); await enter(r, kek, f); return true;
+    }
+    throw Object.assign(new Error('code'), { net });
+  }
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault(); const code = $('#code').value; if (canon(code).length < 19) { say('Le code a 16 caractères (XXXX-XXXX-XXXX-XXXX).'); return; }
+    busy(true); say('');
+    try { await tryCode(code); }
+    catch (err) { busy(false); say(err && err.net ? 'Le village ne répond pas : vérifie ta connexion, puis réessaie.' : 'Ce code ne fonctionne pas. Vérifie-le, puis réessaie.'); }
+  });
+  (async () => {                                                        // déjà venue sur cet appareil : on entre directement
+    const v = await recall(); if (!v) return;
+    busy(true);
+    try { await enter(v.role, v.kek, await keyFile(v.role)); }
+    catch (e) { busy(false); if (!(e && e.net)) forget(); say(e && e.net ? 'Le village ne répond pas : vérifie ta connexion.' : ''); }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: Publication du calendrier
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 22 * * *'   # 23 h 17 à Paris : la clé de la case du lendemain est publiée ; la page l'ouvre à minuit pile
+    - cron: '7 23 * * *'    # 0 h 07 à Paris : seconde chance si GitHub a pris du retard
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clés des cases ouvertes
+        env:
+          CALENDAR_KEYS: ${{ secrets.CALENDAR_KEYS }}
+        run: python3 release.py site _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
