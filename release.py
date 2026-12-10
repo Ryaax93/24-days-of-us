@@ -4,7 +4,7 @@ Copie le site, puis écrit les clés des cases déjà ouvertes, enveloppées ave
 - k/a.json : le code de l'aperçu ; toutes les cases.
 Les clés ne sont jamais dans le dépôt : elles viennent du secret CALENDAR_KEYS. Usage : python3 release.py site _site [minutes d'avance]"""
 import json, os, shutil, sys, datetime, zoneinfo, pathlib
-src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); ahead = int(sys.argv[3]) if len(sys.argv) > 3 else 900   # 15 h : GitHub lance souvent les tâches planifiées avec des heures de retard
+src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); ahead = int(sys.argv[3]) if len(sys.argv) > 3 else 1020   # 17 h (dès 7 h à Paris) : GitHub lance les tâches planifiées en retard, ou pas du tout
 raw = os.environ.get('CALENDAR_KEYS', '').strip()
 if not raw: sys.exit('Secret CALENDAR_KEYS absent : Settings → Secrets and variables → Actions → New repository secret.')
 K = json.loads(raw)
