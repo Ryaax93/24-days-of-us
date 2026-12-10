@@ -4,12 +4,12 @@ Copie le site, puis écrit les clés des cases déjà ouvertes, enveloppées ave
 - k/a.json : le code de l'aperçu ; toutes les cases.
 Les clés ne sont jamais dans le dépôt : elles viennent du secret CALENDAR_KEYS. Usage : python3 release.py site _site [minutes d'avance]"""
 import json, os, shutil, sys, datetime, zoneinfo, pathlib
-src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); ahead = int(sys.argv[3]) if len(sys.argv) > 3 else 45
+src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); ahead = int(sys.argv[3]) if len(sys.argv) > 3 else 900   # 15 h : GitHub lance souvent les tâches planifiées avec des heures de retard
 raw = os.environ.get('CALENDAR_KEYS', '').strip()
 if not raw: sys.exit('Secret CALENDAR_KEYS absent : Settings → Secrets and variables → Actions → New repository secret.')
 K = json.loads(raw)
 hold = set(json.loads((src.parent / 'release.json').read_text()).get('hold', [])) if (src.parent / 'release.json').exists() else set()
-now = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')) + datetime.timedelta(minutes=ahead)   # la clé arrive juste avant minuit ; la page attend minuit
+now = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')) + datetime.timedelta(minutes=ahead)   # la clé du lendemain arrive dans la journée ; la page attend minuit (heure du serveur)
 if now.year > 2026: day = 24
 elif now.year < 2026 or now.month < 12: day = 0
 else: day = min(24, now.day)
