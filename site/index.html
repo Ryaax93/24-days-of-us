@@ -65,7 +65,7 @@ button:focus-visible{outline:3px solid #FFD38A;outline-offset:3px}
 </main>
 <script>
 (() => {
-  const BUILD = 'c99314ed9ed7', $ = s => document.querySelector(s), enc = new TextEncoder(), dec = new TextDecoder();
+  const BUILD = 'e0008eb231a2', $ = s => document.querySelector(s), enc = new TextEncoder(), dec = new TextDecoder();
   const canon = c => { const a = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), g = a.match(/.{1,4}/g); return g ? g.join('-') : ''; };
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), hex = a => Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
   const say = t => { $('#msg').textContent = t; }, busy = on => $('.door').classList.toggle('busy', on);
